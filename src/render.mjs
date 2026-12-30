@@ -141,7 +141,7 @@ export function render(content, { draft }) {
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:description" content="${ROLE} ${STATUS}">
 ${site ? `<link rel="canonical" href="${esc(site)}/">\n<meta property="og:url" content="${esc(site)}/">` : ''}
-${site && text(content.paylasimGorseli) ? `<meta property="og:image" content="${esc(site)}/icerik/${esc(content.paylasimGorseli)}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
+${site && text(content.paylasimGorseli) ? `<meta property="og:image" content="${esc(site)}/icerik/${esc(content.paylasimGorseli)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(name)}, web sitesi geliştirici">\n<meta name="twitter:card" content="summary_large_image">` : ''}
 ${draft ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="simge-180.png">
