@@ -10,16 +10,18 @@ copy.hidden = false;
 copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(email.textContent);
-    status.textContent = 'Adres kopyalandı.';
+    status.textContent = copy.dataset.tamam;
   } catch {
     getSelection().selectAllChildren(email);
-    status.textContent = 'Adres seçildi, kopyalayabilirsin.';
+    status.textContent = copy.dataset.secildi;
   }
 });
 
 const contact = document.querySelector('#iletisim');
 const sticky = document.querySelector('.sabit');
 new IntersectionObserver(([entry]) => sticky.classList.toggle('gizli', entry.isIntersecting)).observe(contact);
+const up = document.querySelector('.yukari');
+new IntersectionObserver(([entry]) => up.classList.toggle('gizli', entry.isIntersecting)).observe(document.querySelector('.giris'));
 
 const links = [...document.querySelectorAll('.ust nav a')];
 const sections = links.map(link => document.querySelector(link.hash));
@@ -68,11 +70,11 @@ const flip = document.querySelector('.cevir');
 
 const showCard = async () => {
   const [{ mountLanyard }, { drawFaces }] = await Promise.all([import('./lanyard.js'), import('./faces.js')]);
-  const { ad, eposta, foto, baglantilar } = stage.dataset;
+  const { ad, eposta, foto, baglantilar, is, durum, ulas } = stage.dataset;
   const css = getComputedStyle(document.documentElement);
   const color = key => css.getPropertyValue(key).trim();
   const colors = { ink: color('--kart-yazi'), paper: color('--kart'), strap: color('--aski'), strapInk: color('--aski-yazi') };
-  const faces = await drawFaces({ colors, name: ad, email: eposta, photo: foto, links: baglantilar.split('\n').filter(Boolean) });
+  const faces = await drawFaces({ colors, name: ad, email: eposta, photo: foto, role: is, status: durum, reach: ulas, links: baglantilar.split('\n').filter(Boolean) });
   const wide = matchMedia('(min-width: 1001px)');
   // Kart, ortadaki içerik sütununun sağ yarısına asılır (site.css içindeki --orta ile aynı)
   const anchor = () => (wide.matches ? 0.5 + Math.min(296, innerWidth * 0.24) / innerWidth : 'center');

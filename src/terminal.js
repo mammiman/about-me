@@ -498,6 +498,7 @@ export async function mountTerminal(container, {
     let last = 0;
     let visible = true;
     let quiet = 0;
+    let scrolled = -1000;
 
     const layoutCells = s => {
       const reach = 1 + Math.max(0, s.curvature) * 2;
@@ -613,8 +614,8 @@ export async function mountTerminal(container, {
     const frame = now => {
       raf = 0;
       if (!visible || document.hidden) return;
-      // Arka plan için saniyede 30 kare yeterli
-      if (last && now - last < 31) {
+      // Arka plan için saniyede 30 kare yeterli; sayfa kayarken bekler
+      if (last && (now - last < 31 || performance.now() - scrolled < 140)) {
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -647,6 +648,8 @@ export async function mountTerminal(container, {
         raf = requestAnimationFrame(frame);
       }
     }
+
+    const onScroll = () => { scrolled = performance.now(); };
 
     const locate = event => {
       const rect = container.getBoundingClientRect();
@@ -681,6 +684,7 @@ export async function mountTerminal(container, {
     });
     intersection.observe(container);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();

@@ -89,6 +89,10 @@ export function mountRopes(root) {
   let raf = 0;
   let visible = false;
   const tick = now => {
+    if (now - last < 12.5) {
+      raf = visible ? requestAnimationFrame(tick) : 0;
+      return;
+    }
     const dt = Math.min(0.033, Math.max(0, (now - last) / 1000));
     last = now;
     speed += (-40 * push - 2.6 * speed) * dt;

@@ -2,11 +2,11 @@
 
 Kişisel portfolyo sitem. İşlerimi, deneyimimi ve iletişim bilgilerimi tek sayfada gösteriyor.
 
-**Site:** https://mammiman.github.io/about-me/
+**Site:** https://mammiman.github.io/about-me/ (İngilizcesi: https://mammiman.github.io/about-me/en/)
 
 ## Nasıl çalışıyor
 
-Bütün içerik `content.json` dosyasında duruyor. `build.mjs` bunu okuyup `dist/` klasörüne statik bir site üretiyor. Çatı kullanmadım: HTML, CSS ve JavaScript, sallanan kart için de three.js var.
+Bütün içerik `content.json` dosyasında, İngilizce yazılar `content.en.json` dosyasında duruyor. `build.mjs` bunu okuyup `dist/` klasörüne statik bir site üretiyor. Çatı kullanmadım: HTML, CSS ve JavaScript, sallanan kart için de three.js var.
 
 ## Çalıştırma
 

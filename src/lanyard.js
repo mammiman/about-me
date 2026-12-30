@@ -1008,6 +1008,11 @@ export function mountLanyard(container, options) {
   const tick = now => {
     raf = 0;
     if (!alive) return;
+    // Hızlı ekranlarda 60 kare yeterli; kart elle tutulurken sınır yok
+    if (!sim.grab && now - last < 12.5) {
+      if (visible) raf = requestAnimationFrame(tick);
+      return;
+    }
     const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
     last = now;
     time += dt;
@@ -1132,7 +1137,7 @@ export function mountLanyard(container, options) {
   const resize = () => {
     view.width = Math.max(1, container.clientWidth);
     view.height = Math.max(1, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(view.width, view.height, false);
     apply();
     render();

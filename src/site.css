@@ -61,9 +61,12 @@ img { display: block; max-width: 100%; }
 .ust .ust-ad { gap: .7rem; }
 .logo { flex: none; }
 .ust-ad { font-size: 1.5rem; font-weight: 800; letter-spacing: -.005em; }
-.ust nav { position: relative; display: flex; gap: 2.25rem; }
+.ust nav { position: relative; display: flex; gap: 2.25rem; margin-left: auto; }
 .ust nav a { font-size: 1.25rem; font-weight: 600; color: var(--soluk); transition: color .2s; }
 .ust nav a:hover, .ust nav a[aria-current] { color: var(--yazi); }
+.ust .dil { font-size: 1.25rem; font-weight: 600; color: var(--aski); }
+.ust .dil:hover { color: var(--aski-ust); text-decoration: underline; text-underline-offset: .25em; }
+.dil abbr { display: none; }
 .ust :focus-visible { outline-offset: -4px; }
 /* Kartın askısıyla aynı şerit: bulunulan bölümün üstüne iner */
 .serit {
@@ -173,6 +176,14 @@ img { display: block; max-width: 100%; }
 .durum { min-height: 1.6em; margin-top: 1rem; color: var(--soluk); }
 
 .sabit { display: none; }
+.canli .is-gorsel { will-change: transform; }
+.yukari {
+  position: fixed; z-index: 4; right: 1.5rem; bottom: 1.5rem; display: grid; place-items: center; width: 3rem; height: 3rem;
+  border: 2px solid var(--aski); border-radius: .5rem; background: var(--koyu); color: var(--aski);
+  transition: transform .2s ease-out, visibility .2s, background .2s, color .2s;
+}
+.yukari:hover { background: var(--aski); color: var(--koyu); }
+.yukari.gizli { transform: translateY(200%); visibility: hidden; }
 .taslak { position: fixed; z-index: 4; left: 1rem; bottom: 1rem; max-width: 20rem; padding: .5rem .9rem; border-radius: .5rem; background: var(--koyu); color: var(--koyu-yazi); font-size: .9375rem; }
 .taslak summary { cursor: pointer; }
 .taslak ul { padding: .5rem 0 .25rem 1rem; }
@@ -183,6 +194,9 @@ img { display: block; max-width: 100%; }
   .ust-ad span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ust nav { flex: 1; justify-content: space-between; gap: 0; max-width: 34rem; margin: 0 auto; }
   .ust nav a { padding-inline: .15rem; font-size: clamp(1rem, 4.6vw, 1.1875rem); }
+  .ust .dil { justify-content: center; min-width: 2.75rem; margin-right: -.75rem; font-size: clamp(1rem, 4.6vw, 1.1875rem); }
+  .dil span { display: none; }
+  .dil abbr { display: block; }
   .serit { width: .875rem; height: 1rem; margin-left: -.4375rem; }
   .giris-is { max-width: none; }
   .giris { display: flex; flex-direction: column-reverse; min-height: 0; background: linear-gradient(transparent 35%, rgb(16 26 58 / .88) 60%); }
@@ -207,14 +221,18 @@ img { display: block; max-width: 100%; }
     bottom: calc(1rem + env(safe-area-inset-bottom)); transition: transform .2s ease-out, visibility .2s;
   }
   .taslak { bottom: auto; top: 4rem; left: .5rem; max-width: 7rem; font-size: .75rem; }
+  .sabit:has(+ .yukari:not(.gizli)) { right: 5rem; }
+  .yukari { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); }
   .sabit.gizli { transform: translateY(200%); visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sabit, .sosyal a, .serit, .ust nav a { transition: none; }
+  .sabit, .yukari, .sosyal a, .serit, .ust nav a { transition: none; }
 }
 
 @media (max-width: 480px) {
+  .ust { gap: .25rem; }
+  .ust nav a { padding-inline: 0; font-size: clamp(.875rem, 4.4vw, 1.1875rem); }
   .ust .ust-ad { display: none; }
 }

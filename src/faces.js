@@ -45,7 +45,7 @@ const sparkleEdge = ctx => {
   ctx.fillRect(0, 0, W, 206);
 };
 
-export async function drawFaces({ name, email, links, photo, colors }) {
+export async function drawFaces({ name, email, links, photo, role, status, reach, colors }) {
   const { ink: INK, paper: PAPER, strap: STRAP, strapInk: STRAP_INK } = colors;
   const [image] = await Promise.all([
     loadPhoto(photo),
@@ -113,12 +113,12 @@ export async function drawFaces({ name, email, links, photo, colors }) {
 
   front.fillStyle = INK;
   write(front, name, PANEL.x, 1110, { size: 150, weight: 800, width: PANEL.w, min: 64 });
-  write(front, 'Web sitesi yapıyorum', PANEL.x, 1204, { size: 82, weight: 600, width: PANEL.w });
+  write(front, role, PANEL.x, 1204, { size: 82, weight: 600, width: PANEL.w });
   front.fillStyle = STRAP;
   box(front, { x: PANEL.x, y: 1254, w: PANEL.w, h: 118, r: 20 });
   front.fill();
   front.fillStyle = STRAP_INK;
-  write(front, 'Yeni iş ve projelere açığım', PANEL.x + 32, 1336, { size: 74, weight: 700, width: PANEL.w - 64 });
+  write(front, status, PANEL.x + 32, 1336, { size: 74, weight: 700, width: PANEL.w - 64 });
 
   const back = sheet(W, H, INK);
   const backMask = sheet(W, H, '#000');
@@ -128,7 +128,7 @@ export async function drawFaces({ name, email, links, photo, colors }) {
   box(backMask, strip);
   backMask.fill();
   back.fillStyle = PAPER;
-  write(back, 'Bana ulaş', PANEL.x, 868, { size: 130, weight: 800, width: PANEL.w });
+  write(back, reach, PANEL.x, 868, { size: 130, weight: 800, width: PANEL.w });
   [email, ...links].slice(0, 4).forEach((line, i) => write(back, line, PANEL.x, 982 + i * 100, { size: 66, weight: 500, width: PANEL.w }));
 
   const label = sheet(10, 10, STRAP);

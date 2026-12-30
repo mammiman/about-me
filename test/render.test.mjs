@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { render, validate } from '../src/render.mjs';
+import { render, translate, validate } from '../src/render.mjs';
 
 const full = () => ({
   ad: 'Deniz Örnek',
@@ -120,4 +120,42 @@ test('dış bağlantılar yeni sekmede, sayfa içi bağlantılar aynı sekmede a
   assert.ok(outside.length >= 3);
   for (const a of outside) assert.match(a, /target="_blank" rel="[^"]*noopener"/);
   for (const a of links.filter(a => !outside.includes(a))) assert.doesNotMatch(a, /target=/);
+});
+
+const english = () => ({ cv: 'cv-en.pdf', hakkimda: ['A short paragraph.'], projeler: { 'Örnek site': { ad: 'Sample site', aciklama: 'What it is', yaptigim: 'What I did', gorselAciklama: 'Home page' } } });
+
+test('İngilizce sayfa çevrilmiş yazılarla ve üst klasördeki dosyalarla çıkar', () => {
+  const { content, errors } = translate(full(), english());
+  assert.deepEqual(errors, []);
+  const html = render(content, { draft: false, lang: 'en' });
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<h3>Sample site<\/h3>/);
+  assert.match(html, /href="\.\.\/icerik\/cv-en\.pdf" download>Download my CV/);
+  assert.match(html, /src="\.\.\/icerik\/a\.png" alt="Home page"/);
+  assert.match(html, /src="\.\.\/site\.js"/);
+  assert.match(html, /href="https:\/\/example\.com"/);
+  assert.doesNotMatch(html.replace(/<a class="dil".*<\/a>/, ''), /Deneyim|Beceriler|İletişim|Bana ulaş|açılır|undefined/);
+});
+
+test('eksik veya fazla çeviri bildirilir', () => {
+  const en = english();
+  delete en.projeler['Örnek site'].yaptigim;
+  en.projeler['Olmayan'] = {};
+  en.hakkimda = [];
+  assert.equal(translate(full(), en).errors.length, 3);
+});
+
+test('iki sayfa birbirine ve arama motorlarına bağlanır', () => {
+  const c = { ...full(), siteAdresi: 'https://example.org/x' };
+  const tr = render(c, { draft: false });
+  const en = render(c, { draft: false, lang: 'en' });
+  assert.match(tr, /class="dil" href="en\/" lang="en"/);
+  assert.match(en, /class="dil" href="\.\.\/" lang="tr"/);
+  assert.match(en, /rel="canonical" href="https:\/\/example\.org\/x\/en\/"/);
+  for (const html of [tr, en]) for (const [code, path] of [['tr', ''], ['en', 'en/'], ['x-default', '']]) assert.ok(html.includes(`hreflang="${code}" href="https://example.org/x/${path}"`));
+});
+
+test('başa dön düğmesi iki dilde de girişe bağlıdır', () => {
+  assert.match(render(full(), { draft: false }), /class="yukari gizli" href="#giris" aria-label="Başa dön"/);
+  assert.match(render(full(), { draft: false, lang: 'en' }), /class="yukari gizli" href="#giris" aria-label="Back to top"/);
 });

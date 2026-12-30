@@ -1,0 +1,89 @@
+{
+  "cv": "Muhammet-Veli-Yilmaz-CV-English.pdf",
+  "paylasimGorseli": "onizleme-en.png",
+  "hakkimda": [
+    "I graduated in Computer Engineering from Manisa Celal Bayar University in 2026. I live in Ankara.",
+    "Turkish is my native language and my English is at B2 level."
+  ],
+  "deneyim": [
+    {
+      "gorev": "Software Development Intern",
+      "yer": "PratikUS, Ankara",
+      "tarih": "Feb 2026 – Jun 2026",
+      "yaptigim": "Developed full-stack web applications from scratch. Handled the interface, backend, database and API work end to end."
+    },
+    {
+      "gorev": "Intern",
+      "yer": "Directorate of Communications, Republic of Türkiye, Ankara",
+      "tarih": "Jul 2025 – Aug 2025",
+      "yaptigim": "Automated repetitive content tasks with large language models and image generation tools. Researched the use of AI in countering disinformation."
+    },
+    {
+      "gorev": "Call Centre Agent",
+      "yer": "AssisTT, Turkish Airlines, Ankara",
+      "tarih": "May 2022 – Sep 2022",
+      "yaptigim": "Supported international passengers in English with bookings, cancellations, delays and baggage."
+    }
+  ],
+  "projeler": {
+    "BuzNar": {
+      "aciklama": "E-commerce site for pomegranate juice, pomegranate molasses and pomegranate concentrate.",
+      "yaptigim": "I developed the store and the admin panel with Next.js and PostgreSQL. Products, stock, orders and production are all tracked in the same panel.",
+      "gorselAciklama": "Home page of the BuzNar site"
+    },
+    "Yesüken Hukuk": {
+      "aciklama": "Website of a law office in Ankara.",
+      "yaptigim": "I developed the site. It has Turkish, English and Arabic pages, and the Arabic pages read right to left.",
+      "gorselAciklama": "Home page of the Yesüken Hukuk site"
+    },
+    "Serhat Gayrimenkul": {
+      "aciklama": "Website showing a real estate agency's listings for sale and rent.",
+      "yaptigim": "I developed the site. Visitors can search listings by district or neighbourhood from the home page.",
+      "gorselAciklama": "Home page of the Serhat Gayrimenkul site"
+    },
+    "ATS Koltuk Yıkama": {
+      "aciklama": "Website of an on-site upholstery cleaning business in Tekirdağ.",
+      "yaptigim": "I developed the site. Visitors can ask for a price on WhatsApp or call with one tap.",
+      "gorselAciklama": "Home page of the ATS Koltuk Yıkama site"
+    },
+    "Katil Kim?": {
+      "aciklama": "Multiplayer detective game for Android and web, in Turkish and English. The Android version is in closed testing on Google Play.",
+      "yaptigim": "In a team of three, I built the voice chat between players and Google sign-in, and prepared the Android release.",
+      "gorselAciklama": "Promotional site of the game Katil Kim?"
+    },
+    "Esnaf Hesap": {
+      "aciklama": "Windows program that shopkeepers use to track customer debts, payments and the daily cash register.",
+      "yaptigim": "I developed the interface and the accounting rules. Debt, payment and cash entries are saved together, and if one fails they are all rolled back.",
+      "gorselAciklama": "Main screen of Esnaf Hesap with sample data"
+    },
+    "Tarihi olaylar ve ekonomi modeli": {
+      "ad": "Historical events and economy model",
+      "aciklama": "Research project that measures how historical events affect the dollar, the stock market, inflation and gold, and predicts the likely direction.",
+      "yaptigim": "I prepared the dataset combining 395 events with market data, the prediction model and the scenario screen.",
+      "gorselAciklama": "Scenario screen where an event type is chosen and the probabilities are shown"
+    },
+    "Kitchory": {
+      "aciklama": "Kitchen app that reads grocery receipts from photos, updates home stock and suggests recipes based on it.",
+      "yaptigim": "We developed it in a team of two. I built the sign-in and password reset flows, the API structure and the shared kitchen that works by invitation."
+    },
+    "Akıllı Sulama Sistemi v2": {
+      "ad": "Smart Irrigation System v2",
+      "aciklama": "IoT system that shows soil moisture on a live panel and recommends watering based on plant type.",
+      "yaptigim": "I developed the system end to end, and designed the session management and the data model."
+    },
+    "ShareTimer": {
+      "aciklama": "Shared timer that needs no sign-up and runs in sync on every screen.",
+      "yaptigim": "I developed the admin and viewer screens and the live server that keeps them in sync."
+    },
+    "Hayvan Takip Sistemi": {
+      "ad": "Animal Tracking System",
+      "aciklama": "Web app that brings together records, health, vaccination, movement and inventory tracking for farm animals.",
+      "yaptigim": "I developed the app and prepared its multi-container setup with Docker."
+    },
+    "Güvenlik kontrol listesi": {
+      "ad": "Security checklist",
+      "aciklama": "28 security items to check before putting a web app live, in Turkish and English.",
+      "yaptigim": "For each item I wrote the problem, the fix and a test you can try."
+    }
+  }
+}
