@@ -466,16 +466,20 @@ const solvePin = (body, grab, target) => {
   pushBody(body, r, normal.multiplyScalar(lambda));
 };
 
+// Kart girişte bu açıdan (radyan) bırakılır; büyürse sola savrulup adın üstüne biner
+const INTRO_ANGLE = 0.2;
+
 const placeHanging = (sim, layout, intro) => {
   const { nodes, previous, velocities, body, anchor } = sim;
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
     nodes[i].copy(nodes[i - 1]);
-    if (intro) nodes[i].x += sim.rest;
-    else nodes[i].y -= sim.rest;
+    const angle = intro ? INTRO_ANGLE : 0;
+    nodes[i].x += Math.sin(angle) * sim.rest;
+    nodes[i].y -= Math.cos(angle) * sim.rest;
   }
   body.quaternion.identity();
-  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), INTRO_ANGLE);
   body.hang.set(0, layout.hangY, 0);
   const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
   body.position.copy(nodes[JOINTS]).sub(offset);
