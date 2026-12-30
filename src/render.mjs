@@ -81,7 +81,7 @@ const projectText = (p, tag) => `
           <p>${esc(p.aciklama)}</p>
           <p>${esc(p.yaptigim)}</p>
           ${text(p.araclar) ? `<p class="araclar">${esc(p.araclar)}</p>` : ''}
-          ${text(p.adres) ? `<a href="${esc(p.adres)}" rel="noopener">${new URL(p.adres).hostname === 'github.com' ? "GitHub'da aç" : 'Siteyi aç'}<span class="gizli-yazi">: ${esc(p.ad)}</span></a>` : ''}`;
+          ${text(p.adres) ? `<a href="${esc(p.adres)}" target="_blank" rel="noopener">${new URL(p.adres).hostname === 'github.com' ? "GitHub'da aç" : 'Siteyi aç'}<span class="gizli-yazi">: ${esc(p.ad)} (yeni sekmede açılır)</span></a>` : ''}`;
 
 // İlk ekran görüntüsünün asıldığı çivi ve ip
 const NAIL = `
@@ -167,7 +167,7 @@ ${draft ? '<meta name="robots" content="noindex">' : ''}
       </div>
       <ul class="sosyal">
         <li><a href="mailto:${esc(email)}" aria-label="E-posta gönder" title="E-posta">${icon('eposta')}</a></li>
-        ${links.map(([key, label]) => `<li><a href="${esc(content.baglantilar[key])}" rel="me noopener" aria-label="${label}" title="${label}">${icon(key)}</a></li>`).join('')}
+        ${links.map(([key, label]) => `<li><a href="${esc(content.baglantilar[key])}" target="_blank" rel="me noopener" aria-label="${label} (yeni sekmede açılır)" title="${label}">${icon(key)}</a></li>`).join('')}
       </ul>
     </div>
     <div class="sahne">
@@ -210,7 +210,7 @@ ${skills.length ? `
       <a class="eposta" href="mailto:${esc(email)}">${esc(email)}</a>
       <div class="dugmeler">
         <button class="dugme kopyala" type="button" hidden>Adresi kopyala</button>
-        ${links.map(([key, label]) => `<a class="dugme ikinci" href="${esc(content.baglantilar[key])}" rel="me noopener">${icon(key)}${label}</a>`).join('')}
+        ${links.map(([key, label]) => `<a class="dugme ikinci" href="${esc(content.baglantilar[key])}" target="_blank" rel="me noopener">${icon(key)}${label}<span class="gizli-yazi"> (yeni sekmede açılır)</span></a>`).join('')}
       </div>
       <p class="durum" role="status"></p>
     </div>

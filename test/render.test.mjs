@@ -77,8 +77,8 @@ test('kararlaştırılan metinler ve bölüm sırası', () => {
 test('girişte ikonlu iletişim düğmeleri adlarıyla yer alır', () => {
   const html = render(full(), { draft: false });
   assert.match(html, /class="sosyal">[\s\S]*href="mailto:deniz@example\.com" aria-label="E-posta gönder"/);
-  assert.match(html, /href="https:\/\/github\.com\/ornek"[^>]*aria-label="GitHub"/);
-  assert.doesNotMatch(html, /aria-label="LinkedIn"/);
+  assert.match(html, /href="https:\/\/github\.com\/ornek"[^>]*aria-label="GitHub \(yeni sekmede açılır\)"/);
+  assert.doesNotMatch(html, /aria-label="LinkedIn/);
 });
 
 test('deneyimler yazılır, eksik alan bildirilir, boşsa bölüm çıkmaz', () => {
@@ -112,4 +112,12 @@ test('logo menüde adla birlikte durur, sekme simgesi bağlıdır', () => {
   const html = render(full(), { draft: false });
   assert.match(html, /<a class="ust-ad" href="#giris"><svg class="logo"[^>]*aria-hidden="true">.*?<\/svg><span>Deniz Örnek<\/span><\/a>/);
   assert.match(html, /<link rel="icon" href="simge\.svg" type="image\/svg\+xml">/);
+});
+
+test('dış bağlantılar yeni sekmede, sayfa içi bağlantılar aynı sekmede açılır', () => {
+  const links = render(full(), { draft: false }).match(/<a [^>]*>/g);
+  const outside = links.filter(a => a.includes('href="http'));
+  assert.ok(outside.length >= 3);
+  for (const a of outside) assert.match(a, /target="_blank" rel="[^"]*noopener"/);
+  for (const a of links.filter(a => !outside.includes(a))) assert.doesNotMatch(a, /target=/);
 });
