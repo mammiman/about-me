@@ -1,5 +1,4 @@
-@import '@fontsource-variable/sofia-sans/wght.css';
-@import '@fontsource-variable/sofia-sans-condensed/wght.css';
+@import './yazi.css';
 
 :root {
   --zemin: #101a3a;
@@ -108,13 +107,20 @@ img { display: block; max-width: 100%; }
   padding: .7rem 1rem; border: 0; background: none; color: var(--yazi);
   font-weight: 500; text-decoration: underline; text-underline-offset: .2em;
 }
+/* 3B kart hazır olana kadar aynı yerde duran, aynı düzendeki kart */
 .yedek-kart {
-  position: absolute; left: var(--orta); top: 50%; transform: translate(-50%, -50%);
-  display: grid; gap: .5rem; align-content: end; width: min(17rem, 70%); aspect-ratio: 1.6 / 2.25;
-  padding: 1.25rem; border-radius: 1.25rem; background: var(--kart); color: var(--kart-yazi); border-top: 1rem solid var(--aski);
+  position: absolute; left: var(--orta); top: 57%; transform: translate(-50%, -50%); container-type: inline-size;
+  height: 58%; aspect-ratio: 1.6 / 2.25; border-radius: 1.1rem; background: var(--kart); color: var(--kart-yazi);
+  font-family: var(--dar); white-space: nowrap;
 }
-.yedek-kart img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .5rem; }
-.yedek-kart strong { font: 800 2.25rem/1 var(--dar); }
+.yedek-kart::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 2.6rem; height: 60rem; margin-left: -1.3rem; background: var(--aski); }
+.yedek-kart > * { position: absolute; left: 7cqi; width: 86cqi; }
+.yedek-panel { top: 22.5cqi; height: 70.3cqi; display: grid; place-items: center; overflow: hidden; border-radius: 2.7cqi; background: var(--kart-yazi); }
+.yedek-panel .logo { width: 59.6cqi; height: 59.6cqi; }
+.yedek-panel img { width: 100%; height: 100%; object-fit: cover; }
+.yedek-kart strong { top: 98cqi; font-weight: 800; font-size: 10.4cqi; line-height: 1; }
+.yedek-kart span { top: 110.5cqi; font-weight: 600; font-size: 8cqi; line-height: 1; }
+.yedek-kart b { top: 122.5cqi; height: 11.5cqi; padding: 0 3.1cqi; border-radius: 2cqi; background: var(--aski); color: var(--aski-yazi); font-weight: 700; font-size: 7.2cqi; line-height: 11.5cqi; }
 .hazir .yedek-kart { visibility: hidden; }
 
 .gizli-yazi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

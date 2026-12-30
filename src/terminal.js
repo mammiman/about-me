@@ -3,7 +3,7 @@
  * kullanılmayan görünümler ve tıklama efekti atıldı.
  * Copyright (c) 2026 David Haz, MIT + Commons Clause. Lisans metni: LICENSE-react-bits.md
  */
-const INTRO_SECONDS = 2;
+const INTRO_SECONDS = 0.8;
 const FONT = [
   ['.###.', '#..##', '#.#.#', '##..#', '.###.'],
   ['..#..', '.##..', '..#..', '..#..', '.###.'],

@@ -116,7 +116,7 @@ const NAIL = `
 
 const project = (p, t, up) => `
       <article class="is">
-        <div class="is-gorsel"><img src="${up}icerik/${esc(p.gorsel)}" alt="${esc(p.gorselAciklama)}" loading="lazy" decoding="async"></div>
+        <div class="is-gorsel"><img src="${up}icerik/${esc(p.gorsel)}" alt="${esc(p.gorselAciklama)}" loading="lazy" decoding="async" fetchpriority="low"></div>
         <div class="is-metin">${projectText(p, 'h3', t)}
         </div>
       </article>`;
@@ -128,7 +128,7 @@ const smallProjects = (projects, tag, t) => `
         </article>`).join('')}
       </div>`;
 
-export function render(content, { draft, lang = 'tr' }) {
+export function render(content, { draft, lang = 'tr', preload = [] }) {
   const t = TEXTS[lang];
   const other = lang === 'tr' ? 'en' : 'tr';
   const up = t.path ? '../' : '';
@@ -177,6 +177,7 @@ ${site && text(content.paylasimGorseli) ? `<meta property="og:image" content="${
 ${draft ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${up}simge.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}simge-180.png">
+${preload.map(file => (file.endsWith('.js') ? `<link rel="modulepreload" href="${up}${file}">` : `<link rel="preload" href="${up}${file}" as="font" type="font/woff2" crossorigin>`)).join('\n')}
 <link rel="stylesheet" href="${up}site.css">
 <script type="module" src="${up}site.js"></script>
 </head>
@@ -206,9 +207,10 @@ ${draft ? '<meta name="robots" content="noindex">' : ''}
     <div class="sahne">
       <div class="aski" data-is="${esc(t.card)}" data-durum="${esc(t.cardStatus)}" data-ulas="${esc(t.reach)}" data-ad="${esc(name)}" data-eposta="${esc(email)}" data-foto="${photo}" data-baglantilar="${esc(links.map(([key]) => text(content.baglantilar[key]).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).join('\n'))}">
         <div class="yedek-kart">
-          ${photo ? `<img src="${photo}" alt="">` : ''}
+          <div class="yedek-panel">${photo ? `<img src="${photo}" alt="">` : logo}</div>
           <strong>${esc(name)}</strong>
           <span>${t.card}</span>
+          <b>${t.cardStatus}</b>
         </div>
       </div>
       <button class="cevir" type="button" aria-pressed="false" hidden>${t.flip}</button>

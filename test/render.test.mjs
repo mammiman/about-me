@@ -159,3 +159,10 @@ test('başa dön düğmesi iki dilde de girişe bağlıdır', () => {
   assert.match(render(full(), { draft: false }), /class="yukari gizli" href="#giris" aria-label="Başa dön"/);
   assert.match(render(full(), { draft: false, lang: 'en' }), /class="yukari gizli" href="#giris" aria-label="Back to top"/);
 });
+
+test('yazı tipleri ve kart önceden istenir, İngilizce sayfada üst klasörden', () => {
+  const preload = ['yazi/a.woff2', 'parca/kart.js'];
+  const html = render(full(), { draft: false, lang: 'en', preload });
+  assert.match(html, /<link rel="preload" href="\.\.\/yazi\/a\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  assert.match(html, /<link rel="modulepreload" href="\.\.\/parca\/kart\.js">/);
+});

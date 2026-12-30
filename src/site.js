@@ -112,5 +112,6 @@ const showTerminal = () => import('./terminal.js')
   .catch(error => console.warn('Arka plan gösterilemedi.', error));
 
 // Sırayla: ikisi birden derlenirse sayfa takılıyor.
-showCard().catch(error => console.warn('Kart gösterilemedi, sade kart kullanılıyor.', error))
+// Önce yazılar ekrana gelir, kart ondan sonra hazırlanır
+new Promise(done => requestAnimationFrame(() => setTimeout(done))).then(showCard).catch(error => console.warn('Kart gösterilemedi, sade kart kullanılıyor.', error))
   .then(showTerminal);

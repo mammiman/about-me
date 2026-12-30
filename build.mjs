@@ -16,7 +16,8 @@ if (errors.length && !draft) {
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist');
-await build({
+const { metafile } = await build({
+  metafile: true,
   entryPoints: ['src/site.js', 'src/site.css'],
   outdir: 'dist',
   bundle: true,
@@ -32,7 +33,10 @@ if (existsSync('icerik')) await cp('icerik', 'dist/icerik', { recursive: true })
 await cp('LICENSE-react-bits.md', 'dist/LICENSE-react-bits.txt');
 await writeFile('dist/simge.svg', tabIcon);
 await cp('src/simge-180.png', 'dist/simge-180.png');
-await writeFile('dist/index.html', render(content, { draft }));
+// Yazı tipleri ve kart, sayfa okunurken inmeye başlar
+const preload = Object.keys(metafile.outputs).map(path => path.replace(/^dist\//, ''))
+  .filter(path => /^yazi\/|^parca\/(lanyard|faces)-[^/]*\.js$/.test(path));
+await writeFile('dist/index.html', render(content, { draft, preload }));
 await mkdir('dist/en');
-await writeFile('dist/en/index.html', render(english.content, { draft, lang: 'en' }));
+await writeFile('dist/en/index.html', render(english.content, { draft, lang: 'en', preload }));
 console.log(draft ? `Taslak hazır: dist/index.html (${errors.length} eksik)` : 'Yayın çıktısı hazır: dist/');
