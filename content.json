@@ -1,0 +1,181 @@
+{
+  "ad": "Muhammet Veli Yılmaz",
+  "eposta": "muhammetvyilmaz@gmail.com",
+  "deneyim": [
+    {
+      "gorev": "Yazılım Geliştirme Stajyeri",
+      "yer": "PratikUS, Ankara",
+      "tarih": "Şubat 2026 – Haziran 2026",
+      "yaptigim": "Sıfırdan full-stack web uygulamaları geliştirdim. Arayüz, backend, veritabanı ve API süreçlerini uçtan uca yürüttüm."
+    },
+    {
+      "gorev": "Stajyer",
+      "yer": "T.C. İletişim Başkanlığı, Ankara",
+      "tarih": "Temmuz 2025 – Ağustos 2025",
+      "yaptigim": "Tekrarlayan içerik görevlerini büyük dil modelleri ve görsel üretim araçlarıyla otomatikleştirdim. Yapay zekânın dezenformasyonla mücadelede kullanımını araştırdım."
+    },
+    {
+      "gorev": "Çağrı Merkezi Temsilcisi",
+      "yer": "AssisTT, THY, Ankara",
+      "tarih": "Mayıs 2022 – Eylül 2022",
+      "yaptigim": "Uluslararası yolculara rezervasyon, iptal, gecikme ve bagaj konularında İngilizce destek verdim."
+    }
+  ],
+  "hakkimda": [
+    "2026'da Manisa Celal Bayar Üniversitesi Bilgisayar Mühendisliği bölümünden mezun oldum. Ankara'da yaşıyorum.",
+    "Türkçe ana dilim, İngilizcem B2 seviyesinde."
+  ],
+  "beceriler": [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "React Native",
+    "Node.js",
+    "Express",
+    "PostgreSQL",
+    "MongoDB",
+    "Supabase",
+    "Docker",
+    "Git"
+  ],
+  "baglantilar": {
+    "github": "https://github.com/mammiman",
+    "linkedin": "https://www.linkedin.com/in/muhammetvyilmaz/",
+    "instagram": "https://www.instagram.com/muhammetvyilmaz",
+    "whatsapp": ""
+  },
+  "cv": "Muhammet-Veli-Yilmaz-CV.pdf",
+  "foto": "",
+  "siteAdresi": "",
+  "paylasimGorseli": "",
+  "projeler": [
+    {
+      "ad": "BuzNar",
+      "aciklama": "Nar suyu, nar ekşisi ve nar konsantresi için e-ticaret sitesi.",
+      "yaptigim": "Mağazayı ve yönetim panelini Next.js ve PostgreSQL ile geliştirdim. Ürün, stok, sipariş ve üretim takibi aynı panelden yapılıyor.",
+      "gorsel": "buznar.jpg",
+      "gorselAciklama": "BuzNar sitesinin ana sayfası",
+      "adres": "https://www.buznar.com",
+      "baskasinin": true,
+      "izin": true
+    },
+    {
+      "ad": "Yesüken Hukuk",
+      "aciklama": "Ankara'daki bir hukuk bürosunun kurumsal sitesi.",
+      "yaptigim": "Siteyi ben geliştirdim. Türkçe, İngilizce ve Arapça sayfaları var, Arapça sayfalar sağdan sola açılıyor.",
+      "gorsel": "hukuk.jpg",
+      "gorselAciklama": "Yesüken Hukuk sitesinin ana sayfası",
+      "adres": "https://avisilyilmaz.com.tr",
+      "baskasinin": true,
+      "izin": true
+    },
+    {
+      "ad": "Serhat Gayrimenkul",
+      "aciklama": "Bir emlak ofisinin satılık ve kiralık ilanlarını gösteren sitesi.",
+      "yaptigim": "Siteyi ben geliştirdim. Ziyaretçi ana sayfadan ilçe veya mahalleye göre ilan arayabiliyor.",
+      "gorsel": "gayrimenkul.jpg",
+      "gorselAciklama": "Serhat Gayrimenkul sitesinin ana sayfası",
+      "adres": "https://serhatgayrimenkul.net",
+      "baskasinin": true,
+      "izin": true
+    },
+    {
+      "ad": "ATS Koltuk Yıkama",
+      "aciklama": "Tekirdağ'da yerinde koltuk yıkama yapan bir işletmenin sitesi.",
+      "yaptigim": "Siteyi ben geliştirdim. Ziyaretçi WhatsApp'tan fiyat isteyebiliyor veya tek dokunuşla arayabiliyor.",
+      "gorsel": "koltuk.jpg",
+      "gorselAciklama": "ATS Koltuk Yıkama sitesinin ana sayfası",
+      "adres": "https://atskoltukyikama.com",
+      "baskasinin": true,
+      "izin": true
+    },
+    {
+      "ad": "Katil Kim?",
+      "aciklama": "Android ve web için Türkçe ve İngilizce, çok oyunculu dedektif oyunu. Android sürümü Google Play kapalı testinde.",
+      "yaptigim": "Üç kişilik ekipte oyuncular arası sesli sohbeti, Google ile girişi ve Android yayın hazırlığını yaptım.",
+      "gorsel": "katilkim.jpg",
+      "gorselAciklama": "Katil Kim? oyununun web sürümü",
+      "adres": "https://katilkim.pages.dev",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "Esnaf Hesap",
+      "aciklama": "Esnafın müşteri borçlarını, tahsilatlarını ve günlük kasasını takip ettiği Windows programı.",
+      "yaptigim": "Arayüzü ve hesap kurallarını geliştirdim. Borç, tahsilat ve kasa kaydı birlikte işlenir, bir hata olursa hepsi geri alınır.",
+      "araclar": "Python, PyQt6, SQLAlchemy, SQLite",
+      "gorsel": "esnafhesap.jpg",
+      "gorselAciklama": "Esnaf Hesap programının örnek verilerle ana ekranı",
+      "adres": "",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "Tarihi olaylar ve ekonomi modeli",
+      "aciklama": "Tarihi olayların dolar, borsa, enflasyon ve altın üzerindeki etkisini ölçüp olası yönü tahmin eden araştırma projesi.",
+      "yaptigim": "395 olayı ve piyasa verilerini birleştiren veri setini, tahmin modelini ve senaryo ekranını hazırladım.",
+      "araclar": "Python, pandas, scikit-learn, GitHub Actions",
+      "gorsel": "ekonomi.jpg",
+      "gorselAciklama": "Olay türü seçilip olasılıkların görüldüğü senaryo ekranı",
+      "adres": "",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "Kitchory",
+      "aciklama": "Market fişini fotoğraftan okuyup ev stoğunu güncelleyen ve stoğa göre tarif öneren mutfak uygulaması.",
+      "yaptigim": "İki kişilik ekipte geliştirdik. Giriş ve şifre sıfırlama akışlarını, API yapısını ve davetle paylaşılan ortak mutfağı yaptım.",
+      "araclar": "React Native, Expo, Node.js, Express, MongoDB, OpenAI",
+      "gorsel": "",
+      "gorselAciklama": "",
+      "adres": "",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "Akıllı Sulama Sistemi v2",
+      "aciklama": "Toprak nemini canlı panelde gösteren ve bitki türüne göre sulama öneren IoT sistemi.",
+      "yaptigim": "Sistemi uçtan uca geliştirdim. Oturum yönetimini ve veri modelini tasarladım.",
+      "araclar": "ESP32, Node.js, Socket.io, Next.js, PostgreSQL",
+      "gorsel": "",
+      "gorselAciklama": "",
+      "adres": "",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "ShareTimer",
+      "aciklama": "Kayıt gerektirmeyen, bütün ekranlarda aynı anda işleyen paylaşımlı zamanlayıcı.",
+      "yaptigim": "Yönetici ve izleyici ekranlarını ve bunları eşleyen canlı sunucuyu geliştirdim.",
+      "araclar": "React, Vite, Express, Socket.io, Capacitor",
+      "gorsel": "",
+      "gorselAciklama": "",
+      "adres": "https://github.com/mammiman/sharetimer",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "Hayvan Takip Sistemi",
+      "aciklama": "Çiftlik hayvanlarının kayıt, sağlık, aşı, hareket ve envanter takibini toplayan web uygulaması.",
+      "yaptigim": "Uygulamayı geliştirdim ve Docker ile çok konteynerli kurulumunu hazırladım.",
+      "araclar": "Python, Flask, PostgreSQL, Docker",
+      "gorsel": "",
+      "gorselAciklama": "",
+      "adres": "https://github.com/mammiman/Hayvan-Takip-Sistemi",
+      "baskasinin": false,
+      "izin": false
+    },
+    {
+      "ad": "Güvenlik kontrol listesi",
+      "aciklama": "Web uygulamasını yayına almadan önce bakılacak 28 güvenlik maddesi, Türkçe ve İngilizce.",
+      "yaptigim": "Her madde için sorunu, çözümü ve denenebilir bir testi yazdım.",
+      "araclar": "JavaScript, Markdown",
+      "gorsel": "",
+      "gorselAciklama": "",
+      "adres": "https://github.com/mammiman/guvenlik-kontrol-listesi",
+      "baskasinin": false,
+      "izin": false
+    }
+  ]
+}
